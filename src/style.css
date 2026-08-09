@@ -29,21 +29,22 @@ body{
   justify-content: center;
 
   background-color: chocolate;
-  gap: 10px
-  ;
-  height: 150px;
+  gap: 15px;
+  height: 170px;
   width: 200px;
 }
-.main-box-text{
+.main-box-input{
   height: 30px;
   border: 0px;
   border-radius: 5px;
+  padding: 10px;
 }
-.main-box-search{
+.main-box-button{
   padding: 10px;
   border: 0px;
   border-radius: 7px;
 }
-.main-box-search:hover{
-  padding: 10px;
+.main-box-button:hover{
+  color: teal;
+  padding: 12px;
 }
