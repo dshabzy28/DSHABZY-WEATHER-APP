@@ -5,12 +5,14 @@ console.log('webpack is working');
 
 function retrieveInformation (){
   const input = document.querySelector('.main-box-input');
-  const inputValue = input.value;
-  console.log(inputValue);
+  const inputValue ='lagos';
+  // console.log(inputValue);
   return inputValue;
 }
 const searchButton = document.querySelector('.main-box-button');
-searchButton.addEventListener('click',getWeatherInfo);
+searchButton.addEventListener('click',() => {
+  processWweatherData();
+});
 
 
 async function getWeatherInfo() {
@@ -20,7 +22,7 @@ async function getWeatherInfo() {
     const geoApi = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${location}&count=1`);
     const geoResponse = await geoApi.json();
     const gRData = geoResponse.results[0];
-    console.log(gRData.name,gRData.latitude,gRData.longitude);
+    // console.log(gRData.name,gRData.latitude,gRData.longitude);
     const longitude = gRData.longitude;
     const latitude = gRData.latitude;
 
@@ -28,13 +30,32 @@ async function getWeatherInfo() {
     const weaResponse = await weaApi.json();
     const wRData1 = weaResponse.current_weather;
 
-    const temperature = wRData1[2];
-    const windSpeed = wRData1[3];
 
-    console.log(weaResponse);
-    console.log(wRData1);
+
+    // console.log(weaResponse);
+    // console.log(wRData1);
+    // console.log(gRData);
+    return{gRData,wRData1}
+
   } catch (error) {
     console.error(error)
   }
 };
 
+async function processWweatherData () {
+  const data = await getWeatherInfo();
+  console.log(data.gRData,data.wRData1);
+  const gRData = data.gRData;
+  const wRData1 = data.wRData1;
+
+  
+
+  const temperature = wRData1.temperature;
+  const windSpeed = wRData1.windspeed;
+  const weathercode = wRData1.weathercode;
+  console.log({
+    temperature,
+    windSpeed,
+    weathercode,
+  });
+};
